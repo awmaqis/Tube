@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Тюб</title>
+<style>
+*{-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#0f0f0f;color:#fff;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:15px}
+a{color:inherit;text-decoration:none}
+#top{position:fixed;top:0;left:0;right:0;height:56px;background:#000;padding:10px 14px;z-index:7;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+#top .logo{font-weight:700;font-size:19px;margin-right:14px;color:#ff4e45}
+#top form{-webkit-flex:1;flex:1;margin:0}
+#top input{width:100%;height:36px;border:0;border-radius:18px;padding:0 16px;font-size:15px;background:#272727;color:#fff;outline:0;-webkit-appearance:none}
+#v{padding:72px 14px 96px;max-width:980px;margin:0 auto}
+body.watch #v{max-width:640px}
+h2{font-size:20px;margin:22px 0 10px}h1{font-size:28px;margin:6px 0}
+.sub{color:#aaa;font-size:13px}
+.r{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:6px;border-radius:8px;cursor:pointer}
+.r:active,.r.on{background:#272727}.r.on .t{color:#ff4e45}
+.r img{width:120px;height:68px;object-fit:cover;border-radius:6px;margin-right:12px;background:#333;-webkit-flex-shrink:0;flex-shrink:0}
+.r img.rd{width:68px;border-radius:34px}
+.r .m{-webkit-flex:1;flex:1;min-width:0}
+.r .t{font-weight:600;max-height:40px;overflow:hidden}
+.r .d{color:#aaa;font-size:12px;margin:0 6px;-webkit-flex-shrink:0;flex-shrink:0}
+.b{border:0;border-radius:20px;background:#fff;color:#000;font-weight:700;font-size:15px;padding:10px 20px;margin:8px 8px 8px 0;cursor:pointer}
+.b.g{background:#272727;color:#fff}
+.ib{border:0;background:none;color:#fff;font-size:21px;padding:6px 9px;cursor:pointer;-webkit-flex-shrink:0;flex-shrink:0}
+.msg{padding:36px 10px;text-align:center;color:#aaa;line-height:1.5}
+.msg a{color:#ff4e45}
+textarea{width:100%;height:120px;background:#272727;color:#fff;border:0;border-radius:8px;padding:10px;font-size:14px}
+.desc{white-space:pre-wrap;color:#ccc;font-size:14px;line-height:1.4;max-height:160px;overflow:auto;margin:8px 0}
+#p{position:fixed;left:0;right:0;bottom:0;height:72px;background:#181818;border-top:1px solid #2a2a2a;z-index:6;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:0 8px}
+.vw{position:relative;width:96px;height:54px;margin-right:8px;background:#000;-webkit-flex-shrink:0;flex-shrink:0}
+#pl{position:absolute;left:0;top:0;width:100%;height:100%;background:#000}
+#pi{-webkit-flex:1;flex:1;min-width:0}
+#pi div{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#bar{height:16px;padding-top:7px;cursor:pointer}
+#bar i{display:block;height:4px;background:#444;border-radius:2px}
+#bar b{display:block;height:4px;width:0;background:#ff4e45;border-radius:2px}
+#cl{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-shrink:0;flex-shrink:0}
+body.watch #p{top:56px;bottom:auto;height:auto;display:block;max-width:640px;margin:0 auto;padding:0 0 4px}
+body.watch .vw{width:100%;height:0;padding-top:56.25%;margin:0}
+body.watch #pi{padding:8px 12px 0}
+body.watch #bar{display:none}
+body.watch #cl{-webkit-justify-content:center;justify-content:center}
+#q{position:fixed;left:0;right:0;top:56px;bottom:72px;background:#0f0f0f;z-index:5;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 14px;display:none}
+</style>
+</head>
+<body>
+<div id="top"><a class="logo" href="#/">▶ Тюб</a><form id="sf" onsubmit="return false"><input id="si" type="search" placeholder="Поиск музыки и видео" autocomplete="off"></form><a class="ib" href="#/set">⚙</a></div>
+<div id="v"></div>
+<div id="q"></div>
+<div id="p">
+<div class="vw"><video id="pl" playsinline webkit-playsinline preload="auto"></video></div>
+<div id="pi"><div id="pt">Ничего не играет</div><div id="pa" class="sub"></div><div id="bar"><i><b id="pg"></b></i></div></div>
+<div id="cl"><button class="ib" id="bp">⏮</button><button class="ib" id="pp">▶</button><button class="ib" id="bn">⏭</button><button class="ib" id="bm" title="Звук / видео">🎵</button><button class="ib" id="bq">☰</button></div>
+</div>
+
+<script>
+/* ES5 + XHR only: works in Safari on iOS 9. Data comes from Invidious instances (like FreeTube). */
+var V=document.getElementById('v'),QP=document.getElementById('q'),pl=document.getElementById('pl');
+var INS=[],Q=[],qi=-1,CUR=[],RT=0,INFO={},qOpen=false,audioOnly=true,PH='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fm(s){s=+s||0;var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+(m<10?'0':''):'')+m+':'+(x<10?'0':'')+x}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function saveIns(){ls('ins',JSON.stringify(INS))}
+try{INS=JSON.parse(ls('ins')||'[]')}catch(e){INS=[]}
+function th(id){return 'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg'}
+function fix(u){
+  if(!u)return PH;var b=INS[0]||'';
+  if(u.indexOf('//')===0)u='https:'+u;else if(u.charAt(0)==='/')u=b+u;
+  if(b.indexOf('https')===0&&u.indexOf('http://')===0)u='https://'+u.slice(7);
+  return u;
+}
+function pic(a){a=a||[];var x=a[1]||a[0];return x?fix(x.url):PH}
+
+/* ---------- network ---------- */
+function xhr(url,cb){
+  var x=new XMLHttpRequest();x.open('GET',url,true);x.timeout=20000;
+  x.onload=function(){var d=null;if(x.status===200){try{d=JSON.parse(x.responseText)}catch(e){}}cb(d)};
+  x.onerror=x.ontimeout=function(){cb(null)};x.send();
+}
+/* try each instance in turn; the one that works moves to the front */
+function api(path,cb,i){
+  i=i||0;if(i>=INS.length){cb(null);return}
+  xhr(INS[i]+path,function(d){
+    if(d&&!d.error){if(i>0){INS.unshift(INS.splice(i,1)[0]);saveIns()}cb(d)}else api(path,cb,i+1);
+  });
+}
+function discover(cb){
+  xhr('https://api.invidious.io/instances.json?sort_by=health',function(d){
+    if(!d||!d.length)return cb(false);
+    var r=[],i,o;for(i=0;i<d.length&&r.length<8;i++){o=d[i][1];
+      if(o&&o.type==='https'&&o.api!==false&&o.cors!==false)r.push((o.uri||('https://'+d[i][0])).replace(/\/$/,''));}
+    if(!r.length)return cb(false);INS=r;saveIns();cb(true);
+  });
+}
+
+/* ---------- list rendering ---------- */
+function nv(v){return {id:v.videoId,title:v.title,author:v.author,authorId:v.authorId,len:v.lengthSeconds}}
+function rows(list){
+  CUR=[];var h='',i,t,n=0;
+  for(i=0;i<list.length;i++){
+    if(list[i].type&&list[i].type!=='video')continue;if(!list[i].videoId)continue;
+    t=nv(list[i]);CUR.push(t);
+    h+='<div class="r'+(Q[qi]&&Q[qi].id===t.id?' on':'')+'" onclick="P('+n+')"><img src="'+th(t.id)+'" alt=""><div class="m"><div class="t">'+esc(t.title)+'</div>'+
+      '<div class="sub"><a href="#/c/'+esc(t.authorId)+'" onclick="event.stopPropagation()">'+esc(t.author)+'</a>'+(list[i].viewCountText?' • '+esc(list[i].viewCountText):'')+'</div></div>'+
+      '<div class="d">'+(t.len?fm(t.len):'')+'</div><button class="ib" onclick="event.stopPropagation();addQ('+n+')" title="В очередь">＋</button></div>';
+    n++;
+  }
+  return h||'<div class="msg">Ничего не найдено</div>';
+}
+function chRows(list){var h='';for(var i=0;i<list.length;i++){var c=list[i];if(c.type&&c.type!=='channel')continue;
+  h+='<a class="r" href="#/c/'+esc(c.authorId)+'"><img class="rd" src="'+pic(c.authorThumbnails)+'" alt=""><div class="m"><div class="t">'+esc(c.author)+'</div><div class="sub">Канал'+(c.subCount?' • '+c.subCount.toLocaleString()+' подписчиков':'')+'</div></div></a>'}return h}
+function plRows(list){var h='';for(var i=0;i<list.length;i++){var p=list[i];if(!p.playlistId)continue;
+  var im=p.playlistThumbnail?fix(p.playlistThumbnail):(p.videos&&p.videos[0]?th(p.videos[0].videoId):PH);
+  h+='<a class="r" href="#/pl/'+esc(p.playlistId)+'"><img src="'+im+'" alt=""><div class="m"><div class="t">'+esc(p.title)+'</div><div class="sub">Плейлист'+(p.author?' • '+esc(p.author):'')+(p.videoCount?' • '+p.videoCount+' видео':'')+'</div></div></a>'}return h}
+
+function show(h){V.innerHTML=h;window.scrollTo(0,0);layout()}
+function noInst(){show('<div class="msg">Нет доступных серверов Invidious.<br>Откройте <a href="#/set">настройки ⚙</a> и добавьте свой сервер или найдите публичные.</div>')}
+function fail(){show('<div class="msg">Сервер не ответил. Попробуйте другой сервер в <a href="#/set">настройках ⚙</a>.</div>')}
+function inWatch(){return location.hash.indexOf('#/w/')===0}
+function layout(){
+  document.body.className=inWatch()?'watch':'';pl.controls=inWatch();
+  V.style.paddingTop=inWatch()?(56+$('p').offsetHeight+10)+'px':'72px';
+  if(qOpen)openQ();
+}
+
+/* ---------- pages ---------- */
+function home(){
+  var my=RT;if(!INS.length){show('<div class="msg">Ищу серверы…</div>');return discover(function(){if(my===RT)home()})}
+  show('<div class="msg">Загрузка…</div>');
+  api('/api/v1/trending?type=music',function(d){
+    if(my!==RT)return;
+    if(!d)return api('/api/v1/popular',function(p){if(my!==RT)return;if(!p)return fail();show('<h2>Популярное</h2>'+rows(p))});
+    show('<h2>В тренде: музыка</h2>'+rows(d));
+  });
+}
+function search(q){
+  var my=RT,e=encodeURIComponent(q);$('si').value=q;
+  if(!INS.length)return home();
+  show('<h2>'+esc(q)+'</h2><div id="chs"></div><div id="pls"></div><div id="tl"><div class="msg">Поиск…</div></div>');
+  api('/api/v1/search?type=video&q='+e,function(d){
+    if(my!==RT)return;if(!d)return fail();$('tl').innerHTML='<h2>Видео и треки</h2>'+rows(d);
+    api('/api/v1/search?type=channel&q='+e,function(c){if(my!==RT)return;if(c&&c.length)$('chs').innerHTML='<h2>Каналы</h2>'+chRows(c.slice(0,4));
+      api('/api/v1/search?type=playlist&q='+e,function(p){if(my!==RT)return;if(p&&p.length)$('pls').innerHTML='<h2>Плейлисты и альбомы</h2>'+plRows(p.slice(0,8))})});
+  });
+}
+function channel(id){
+  var my=RT;show('<div class="msg">Загрузка…</div>');
+  api('/api/v1/channels/'+id,function(c){
+    if(my!==RT)return;if(!c)return fail();
+    show('<div class="r" style="cursor:default"><img class="rd" style="width:96px;height:96px;border-radius:48px" src="'+pic(c.authorThumbnails)+'" alt=""><div class="m"><h1>'+esc(c.author)+'</h1><div class="sub">'+(c.subCount?c.subCount.toLocaleString()+' подписчиков':'')+'</div></div></div>'+
+      '<div class="desc">'+esc(c.description||'')+'</div><button class="b" onclick="P(0)">▶ Слушать</button><button class="b g" onclick="addAll()">В очередь</button><div id="tl"></div><div id="pls"></div>');
+    api('/api/v1/channels/'+id+'/videos',function(v){if(my!==RT)return;var l=v&&v.videos?v.videos:(c.latestVideos||[]);$('tl').innerHTML='<h2>Видео</h2>'+rows(l);
+      api('/api/v1/channels/'+id+'/playlists',function(p){if(my!==RT)return;if(p&&p.playlists&&p.playlists.length)$('pls').innerHTML='<h2>Плейлисты и альбомы</h2>'+plRows(p.playlists)})});
+  });
+}
+function playlist(id){
+  var my=RT;show('<div class="msg">Загрузка…</div>');
+  api('/api/v1/playlists/'+id,function(p){
+    if(my!==RT)return;if(!p)return fail();
+    show('<h1>'+esc(p.title)+'</h1><div class="sub"><a href="#/c/'+esc(p.authorId)+'">'+esc(p.author)+'</a> • '+(p.videoCount||'')+' видео</div>'+
+      '<button class="b" onclick="P(0)">▶ Слушать</button><button class="b g" onclick="addAll()">В очередь</button><div id="tl"></div>');
+    $('tl').innerHTML=rows(p.videos||[]);
+  });
+}
+function watch(id){
+  if(!Q[qi]||Q[qi].id!==id){Q=[{id:id,title:'',author:'',authorId:''}];qi=0;load()}
+  else if(INFO[id])renderWatch(INFO[id]);else show('<div class="msg">Загрузка…</div>');
+}
+function renderWatch(d){
+  show('<h1 style="font-size:20px">'+esc(d.title)+'</h1><div class="sub"><a href="#/c/'+esc(d.authorId)+'"><b>'+esc(d.author)+'</b></a>'+(d.viewCount?' • '+d.viewCount.toLocaleString()+' просмотров':'')+(d.publishedText?' • '+esc(d.publishedText):'')+'</div>'+
+    '<div class="desc">'+esc(d.description||'')+'</div><h2>Далее</h2><div id="tl"></div>');
+  $('tl').innerHTML=rows(d.recommendedVideos||[]);
+}
+function settings(){
+  show('<h1>Серверы Invidious</h1><div class="sub" style="line-height:1.5;margin-bottom:10px">Один адрес в строке, например https://мой-сервер.ru. Лучше всего работает свой сервер: публичные часто блокируются YouTube.</div>'+
+    '<textarea id="ta" autocapitalize="off" autocorrect="off">'+esc(INS.join('\n'))+'</textarea><br><button class="b" onclick="saveSet()">Сохранить</button><button class="b g" onclick="findSet()">Найти публичные</button><div id="st" class="sub"></div>');
+}
+function saveSet(){var l=$('ta').value.split(/\s+/),r=[],i;for(i=0;i<l.length;i++)if(/^https?:\/\//.test(l[i]))r.push(l[i].replace(/\/+$/,''));INS=r;saveIns();$('st').textContent='Сохранено: '+r.length}
+function findSet(){$('st').textContent='Ищу…';discover(function(ok){if(ok){$('ta').value=INS.join('\n');$('st').textContent='Найдено: '+INS.length}else $('st').textContent='Не удалось получить список. Добавьте сервер вручную.'})}
+
+function route(){
+  RT++;var h=decodeURIComponent(location.hash||'#/').split('/'),k=h[1];layout();
+  if(k==='w')watch(h[2]);else if(k==='c')channel(h[2]);else if(k==='pl')playlist(h[2]);
+  else if(k==='s'&&h[2])search(h.slice(2).join('/'));else if(k==='set')settings();else home();
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',layout);window.addEventListener('orientationchange',layout);
+$('sf').addEventListener('submit',function(){var q=$('si').value.replace(/^\s+|\s+$/g,'');if(q){location.hash='#/s/'+encodeURIComponent(q);$('si').blur();closeQ()}});
+
+/* ---------- player ---------- */
+function P(i){if(!CUR[i])return;Q=CUR.slice();qi=i;load();location.hash='#/w/'+Q[qi].id}
+function pickUrl(d){
+  var i,f,best=null;
+  if(audioOnly){f=d.adaptiveFormats||[];
+    for(i=0;i<f.length;i++)if((f[i].type||'').indexOf('audio/mp4')===0&&(!best||(+f[i].bitrate||0)>(+best.bitrate||0)))best=f[i];}
+  if(!best){f=d.formatStreams||[];for(i=0;i<f.length;i++)if((f[i].type||'').indexOf('video/mp4')===0&&(!best||f[i].itag==='18'))best=f[i];}
+  return best?fix(best.url):null;
+}
+function setStream(d,keep){
+  var u=pickUrl(d),t=keep?pl.currentTime:0;
+  if(!u){$('pa').textContent='Нет совместимого потока (нужен mp4)';return}
+  pl.poster=th(d.videoId);pl.src=u;
+  if(t)pl.addEventListener('loadedmetadata',function f(){pl.removeEventListener('loadedmetadata',f);try{pl.currentTime=t}catch(e){}});
+  pl.play();
+}
+function load(){
+  var t=Q[qi];if(!t)return;
+  $('pt').textContent=t.title||'Загрузка…';$('pa').textContent=t.author||'';
+  if(INFO[t.id]){go(INFO[t.id],t.id);return}
+  api('/api/v1/videos/'+t.id+'?local=true',function(d){
+    if(!d){$('pa').textContent='Не удалось получить поток — смените сервер в ⚙';if(inWatch())fail();return}
+    INFO[t.id]=d;if(Q[qi]&&Q[qi].id===t.id)go(d,t.id);
+  });
+}
+function go(d,id){
+  var t=Q[qi];if(!t||t.id!==id)return;
+  t.title=d.title;t.author=d.author;t.authorId=d.authorId;
+  $('pt').textContent=d.title;$('pa').innerHTML='<a href="#/c/'+esc(d.authorId)+'">'+esc(d.author)+'</a>';
+  document.title=d.title;setStream(d,false);
+  if(inWatch()){if(location.hash!=='#/w/'+id&&window.history&&history.replaceState)history.replaceState(null,'','#/w/'+id);renderWatch(d)}
+  if(qOpen)renderQ();
+}
+function next(){if(qi<Q.length-1){qi++;load()}else pl.pause()}
+function prev(){if(pl.currentTime>3||qi<1){pl.currentTime=0}else{qi--;load()}}
+function addQ(i){var t=CUR[i];if(!t)return;Q.push(t);if(qi<0){qi=0;load()}else if(qOpen)renderQ()}
+function addAll(){for(var i=0;i<CUR.length;i++)Q.push(CUR[i]);if(qi<0&&Q.length){qi=0;load()}else if(qOpen)renderQ()}
+function jump(i){qi=i;load()}
+function rm(i){Q.splice(i,1);if(i<qi)qi--;else if(i===qi){if(Q[qi])load();else{qi=Q.length-1;pl.pause()}}renderQ()}
+function renderQ(){
+  var h='<h2 style="margin-top:0">Очередь <button class="b g" style="float:right;margin:0" onclick="Q=[];qi=-1;pl.pause();renderQ()">Очистить</button></h2>',i,t;
+  if(!Q.length)h+='<div class="msg">Очередь пуста. Нажмите ＋ рядом с видео.</div>';
+  for(i=0;i<Q.length;i++){t=Q[i];
+    h+='<div class="r'+(i===qi?' on':'')+'" onclick="jump('+i+')"><img src="'+th(t.id)+'" alt=""><div class="m"><div class="t">'+esc(t.title||t.id)+'</div><div class="sub">'+esc(t.author)+'</div></div><button class="ib" onclick="event.stopPropagation();rm('+i+')">✕</button></div>';}
+  QP.innerHTML=h;
+}
+function openQ(){qOpen=true;QP.style.display='block';QP.style.top=(inWatch()?56+$('p').offsetHeight:56)+'px';QP.style.bottom=inWatch()?'0':'72px';renderQ()}
+function closeQ(){qOpen=false;QP.style.display='none'}
+$('bq').onclick=function(){if(qOpen)closeQ();else openQ()};
+$('pp').onclick=function(){if(!pl.src)return;if(pl.paused)pl.play();else pl.pause()};
+$('bn').onclick=next;$('bp').onclick=prev;
+$('bm').onclick=function(){audioOnly=!audioOnly;this.textContent=audioOnly?'🎵':'🎬';var t=Q[qi];if(t&&INFO[t.id])setStream(INFO[t.id],true)};
+$('bar').onclick=function(e){if(!pl.duration)return;var r=this.getBoundingClientRect();pl.currentTime=pl.duration*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))};
+pl.addEventListener('ended',next);
+pl.addEventListener('play',function(){$('pp').textContent='❚❚'});
+pl.addEventListener('pause',function(){$('pp').textContent='▶'});
+pl.addEventListener('timeupdate',function(){if(pl.duration)$('pg').style.width=(pl.currentTime/pl.duration*100)+'%'});
+pl.addEventListener('error',function(){$('pa').textContent='Ошибка воспроизведения — попробуйте другой сервер или 🎵/🎬'});
+route();
+</script>
+</body>
+</html>
