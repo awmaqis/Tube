@@ -71,8 +71,8 @@ try{INS=JSON.parse(ls('ins')||'[]')}catch(e){INS=[]}
 /* instance with CORS + API enabled (api.invidious.io, 07.12.2026); change it in ⚙ if it stops working */
 if(!INS.length){INS=['https://yt.chocolatemoo53.com'];saveIns()}
 function th(id){return 'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg'}
-function fix(u){
-  if(!u)return PH;var b=INS[0]||'';
+function fix(u,b){
+  if(!u)return PH;b=b||INS[0]||'';
   if(u.indexOf('//')===0)u='https:'+u;else if(u.charAt(0)==='/')u=b+u;
   if(b.indexOf('https')===0&&u.indexOf('http://')===0)u='https://'+u.slice(7);
   return u;
@@ -86,11 +86,13 @@ function xhr(url,cb,ms){
   x.onerror=x.ontimeout=function(){cb(null)};x.send();
 }
 /* try each instance in turn; the one that works moves to the front */
-function api(path,cb,i){
-  i=i||0;if(i>=INS.length){cb(null);return}
-  xhr(INS[i]+path,function(d){
-    if(d&&!d.error){if(i>0){INS.unshift(INS.splice(i,1)[0]);saveIns()}cb(d)}else api(path,cb,i+1);
-  });
+function api(path,cb,i,r){
+  i=i||0;r=r||0;if(i>=INS.length){cb(null);return}
+  var b=INS[i];
+  xhr(b+path,function(d){
+    if(d&&!d.error){if(i>0){INS.unshift(INS.splice(i,1)[0]);saveIns()}cb(d,b)}
+    else if(r<1)api(path,cb,i,r+1);else api(path,cb,i+1,0);
+  },15000);
 }
 function discover(cb){
   xhr('https://api.invidious.io/instances.json?sort_by=health',function(d){
@@ -197,27 +199,52 @@ $('sf').addEventListener('submit',function(){var q=$('si').value.replace(/^\s+|\
 
 /* ---------- player ---------- */
 function P(i){if(!CUR[i])return;Q=CUR.slice();qi=i;load();location.hash='#/w/'+Q[qi].id}
-function pickUrl(d){
-  var i,f,best=null;
-  if(audioOnly){f=d.adaptiveFormats||[];
-    for(i=0;i<f.length;i++)if((f[i].type||'').indexOf('audio/mp4')===0&&(!best||(+f[i].bitrate||0)>(+best.bitrate||0)))best=f[i];}
-  if(!best){f=d.formatStreams||[];for(i=0;i<f.length;i++)if((f[i].type||'').indexOf('video/mp4')===0&&(!best||f[i].itag==='18'))best=f[i];}
-  return best?fix(best.url):null;
+var CAND=[],CI=0,WD=null,RF=0,SK=0,UL=false;
+/* candidate streams, best first; the player walks the list if one fails */
+function cands(d){
+  var i,f,a=[],v=[],l,r=[];
+  f=d.adaptiveFormats||[];for(i=0;i<f.length;i++)if((f[i].type||'').indexOf('audio/mp4')===0)a.push(f[i]);
+  a.sort(function(x,y){return (+y.bitrate||0)-(+x.bitrate||0)});
+  f=d.formatStreams||[];for(i=0;i<f.length;i++)if((f[i].type||'').indexOf('video/mp4')===0)v.push(f[i]);
+  v.sort(function(x,y){return (x.itag==='18'?0:1)-(y.itag==='18'?0:1)});
+  l=audioOnly?a.slice(0,2).concat(v):v.concat(a.slice(0,2));
+  for(i=0;i<l.length&&i<4;i++)r.push(fix(l[i].url,d._b));
+  return r;
 }
 function setStream(d,keep){
-  var u=pickUrl(d),t=keep?pl.currentTime:0;
-  if(!u){$('pa').textContent='Нет совместимого потока (нужен mp4)';return}
-  pl.poster=th(d.videoId);pl.src=u;
+  CAND=cands(d);CI=0;SK=keep?pl.currentTime:0;
+  if(!CAND.length){$('pa').textContent='Нет совместимого потока (нужен mp4)';return}
+  pl.poster=th(d.videoId);startCand();
+}
+function startCand(){
+  clearTimeout(WD);var t=SK;
+  pl.src=CAND[CI];pl.load();
   if(t)pl.addEventListener('loadedmetadata',function f(){pl.removeEventListener('loadedmetadata',f);try{pl.currentTime=t}catch(e){}});
   pl.play();
+  WD=setTimeout(function(){if(pl.readyState<3)fail2()},20000);
 }
+/* stream failed or stalled: next stream -> fresh link from server (twice) -> give up with a hint */
+function fail2(){
+  clearTimeout(WD);SK=0;
+  if(CI<CAND.length-1){CI++;$('pa').textContent='Пробую другой поток…';startCand();return}
+  var t=Q[qi];
+  if(t&&RF<2){RF++;delete INFO[t.id];$('pa').textContent='Обновляю ссылку ('+RF+')…';
+    api('/api/v1/videos/'+t.id+'?local=true',function(d,b){
+      if(!d||!Q[qi]||Q[qi].id!==t.id){$('pa').textContent='Сервер не отвечает — смените его в ⚙';return}
+      d._b=b;d._t=Date.now();INFO[t.id]=d;CAND=cands(d);CI=0;if(CAND.length)startCand();
+    });
+  }else $('pa').textContent='Не воспроизводится. Нажмите ▶ ещё раз или смените сервер в ⚙';
+}
+/* iOS only lets a media element play after a real tap: unlock it on the first touch */
+function unlock(){if(UL)return;UL=true;try{pl.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';pl.play()}catch(e){}}
+document.addEventListener('touchend',unlock,true);document.addEventListener('click',unlock,true);
 function load(){
-  var t=Q[qi];if(!t)return;
+  var t=Q[qi];if(!t)return;RF=0;clearTimeout(WD);
   $('pt').textContent=t.title||'Загрузка…';$('pa').textContent=t.author||'';
-  if(INFO[t.id]){go(INFO[t.id],t.id);return}
-  api('/api/v1/videos/'+t.id+'?local=true',function(d){
+  var c=INFO[t.id];if(c&&Date.now()-c._t<1200000){go(c,t.id);return}
+  api('/api/v1/videos/'+t.id+'?local=true',function(d,b){
     if(!d){$('pa').textContent='Не удалось получить поток — смените сервер в ⚙';if(inWatch())fail();return}
-    INFO[t.id]=d;if(Q[qi]&&Q[qi].id===t.id)go(d,t.id);
+    d._b=b;d._t=Date.now();INFO[t.id]=d;if(Q[qi]&&Q[qi].id===t.id)go(d,t.id);
   });
 }
 function go(d,id){
@@ -248,11 +275,13 @@ $('pp').onclick=function(){if(!pl.src)return;if(pl.paused)pl.play();else pl.paus
 $('bn').onclick=next;$('bp').onclick=prev;
 $('bm').onclick=function(){audioOnly=!audioOnly;this.textContent=audioOnly?'🎵':'🎬';var t=Q[qi];if(t&&INFO[t.id])setStream(INFO[t.id],true)};
 $('bar').onclick=function(e){if(!pl.duration)return;var r=this.getBoundingClientRect();pl.currentTime=pl.duration*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))};
-pl.addEventListener('ended',next);
+pl.addEventListener('ended',function(){if(pl.src.indexOf('data:')===0)return;next()});
+pl.addEventListener('playing',function(){clearTimeout(WD)});
+pl.addEventListener('canplay',function(){clearTimeout(WD);if(pl.paused&&pl.currentTime<1&&pl.src.indexOf('data:')!==0)$('pa').textContent='Готово — нажмите ▶'});
 pl.addEventListener('play',function(){$('pp').textContent='❚❚'});
 pl.addEventListener('pause',function(){$('pp').textContent='▶'});
 pl.addEventListener('timeupdate',function(){if(pl.duration)$('pg').style.width=(pl.currentTime/pl.duration*100)+'%'});
-pl.addEventListener('error',function(){$('pa').textContent='Ошибка воспроизведения — попробуйте другой сервер или 🎵/🎬'});
+pl.addEventListener('error',function(){if(pl.src.indexOf('data:')===0)return;fail2()});
 route();
 </script>
 </body>
