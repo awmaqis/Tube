@@ -68,6 +68,8 @@ function fm(s){s=+s||0;var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;r
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function saveIns(){ls('ins',JSON.stringify(INS))}
 try{INS=JSON.parse(ls('ins')||'[]')}catch(e){INS=[]}
+/* instance with CORS + API enabled (api.invidious.io, 07.12.2026); change it in ⚙ if it stops working */
+if(!INS.length){INS=['https://yt.chocolatemoo53.com'];saveIns()}
 function th(id){return 'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg'}
 function fix(u){
   if(!u)return PH;var b=INS[0]||'';
@@ -78,8 +80,8 @@ function fix(u){
 function pic(a){a=a||[];var x=a[1]||a[0];return x?fix(x.url):PH}
 
 /* ---------- network ---------- */
-function xhr(url,cb){
-  var x=new XMLHttpRequest();x.open('GET',url,true);x.timeout=20000;
+function xhr(url,cb,ms){
+  var x=new XMLHttpRequest();x.open('GET',url,true);x.timeout=ms||20000;
   x.onload=function(){var d=null;if(x.status===200){try{d=JSON.parse(x.responseText)}catch(e){}}cb(d)};
   x.onerror=x.ontimeout=function(){cb(null)};x.send();
 }
@@ -96,7 +98,7 @@ function discover(cb){
     var r=[],i,o;for(i=0;i<d.length&&r.length<8;i++){o=d[i][1];
       if(o&&o.type==='https'&&o.api!==false&&o.cors!==false)r.push((o.uri||('https://'+d[i][0])).replace(/\/$/,''));}
     if(!r.length)return cb(false);INS=r;saveIns();cb(true);
-  });
+  },8000);
 }
 
 /* ---------- list rendering ---------- */
@@ -131,7 +133,7 @@ function layout(){
 
 /* ---------- pages ---------- */
 function home(){
-  var my=RT;if(!INS.length){show('<div class="msg">Ищу серверы…</div>');return discover(function(){if(my===RT)home()})}
+  var my=RT;if(!INS.length){show('<div class="msg">Ищу серверы…</div>');return discover(function(){if(my!==RT)return;if(INS.length)home();else show('<div class="msg">Не удалось получить список серверов (старый iPad мог не принять сертификат или сервис недоступен).<br>Добавьте свой сервер в <a href="#/set">настройках ⚙</a>.</div>')})}
   show('<div class="msg">Загрузка…</div>');
   api('/api/v1/trending?type=music',function(d){
     if(my!==RT)return;
