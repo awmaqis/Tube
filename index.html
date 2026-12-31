@@ -16,20 +16,7 @@ button,a{font:inherit;color:inherit;background:none;border:none;-webkit-appearan
 button{border-radius:8px;height:46px;min-width:46px;vertical-align:top}
 button:disabled{opacity:.35}
 button:focus-visible,a:focus-visible{outline:3px solid #c78b3e;outline-offset:-4px}
-header{position:relative;height:78px}
-#logo,#scale,#tools{position:absolute;top:50%;margin-top:-23px;height:46px;line-height:46px;white-space:nowrap}
-#logo{left:2%;font:32px/46px Georgia,serif;letter-spacing:.3px}
-#scale{left:50%;margin-left:-100px;border:1px solid #464d59;border-radius:9px;line-height:44px}
-#scale button{font:26px/40px Arial;color:#ffdb97;height:44px}
-#scale span{display:inline-block;width:106px;text-align:center}
-#oct{font-weight:500;color:#ffdb97}
-#tools{right:2%}
-#tools button{padding:0 14px;border:1px solid #48505e;margin-left:9px}
-#tools button[aria-pressed=true]{color:#ffdb97;border-color:#b19460}
-button.gold,#tools button.gold{background:#ffdb97;color:#202431;font-weight:600;border:none}
 svg{vertical-align:middle;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-#logo svg{width:32px;height:32px;margin:-5px 11px 0 0;fill:#ffdb97;stroke:none}
-#tools svg{margin:-3px 8px 0 0}
 #keys{position:absolute;left:8px;right:8px;bottom:9px;top:78px;min-height:140px;border-top:5px solid #a1444b;background:#171923;touch-action:none;overflow:hidden}
 #keys button{position:absolute;top:0;min-width:0;border-radius:0 0 6px 6px;touch-action:none}
 .w{background:#faf9f5;color:#444858;border:1px solid #20232d;border-top:none;border-bottom:7px solid #c5c5c3;height:100%}
@@ -48,20 +35,104 @@ li{margin-bottom:8px}
 #state{color:#ffdb97;font-size:15px}
 a{display:block;color:#161c27;background:#ffdb97;padding:12px;border-radius:8px;text-align:center;font-weight:bold}
 #msg{position:absolute;z-index:4;top:38%;left:5%;width:90%;background:#161c27;padding:16px;text-align:center;border-radius:8px;pointer-events:none}
-@media(max-width:910px){#scale{left:36%}.w span{font-size:17px}}
-@media(max-width:740px){#tools button{padding:0 11px;margin-left:5px}#tools span{display:none}#tools svg{margin:0}#scale{left:48%}#logo{font-size:25px}#logo svg{margin-right:6px;width:25px}.w span{font-size:14px}}
-@media(max-width:540px){#logo span{display:none}#scale{left:12%;margin-left:0}#scale span{width:80px;font-size:14px}#scale button{min-width:39px}#keys{left:2px;right:2px}#keys button{border-radius:0 0 3px 3px}.w span{font-size:11px}.b{border-width:1px 1px 6px}}
-@media(max-width:350px){#logo{display:none}#scale{left:2%}}
-@media(max-height:550px){header{height:58px}#keys{top:58px;bottom:4px}.w span{bottom:8%}article{margin:4px auto;padding:14px}}
-</style>
-</head>
+[hidden]{display:none!important}
+header{height:78px;padding:0 1.6%;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;white-space:nowrap}
+svg{margin-right:7px}
+#logo{font:29px Georgia,serif;white-space:nowrap}
+#logo svg{fill:#ffda92;stroke:none;width:31px;height:31px;margin-top:-4px}
+header button,.frame,select,#bar button,article button{background:#212936;border:1px solid #445064;padding:0 14px;font:500 16px 'Helvetica Neue',Arial,sans-serif;color:#faf9f6;border-radius:9px;height:46px}
+button:active{opacity:.73}
+.frame{padding:0;display:inline-block;line-height:44px}
+.frame button{background:transparent;color:#ffda92;border:0;min-width:44px;height:44px;padding:0;font-size:24px}
+.frame span{display:inline-block;text-align:center;min-width:83px}
+select{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:33px;width:100%;margin:0}
+.select{display:inline-block;position:relative}
+.select:after{content:'';pointer-events:none;position:absolute;right:15px;top:17px;width:7px;height:7px;border-bottom:2px solid #ffda92;border-right:2px solid #ffda92;-webkit-transform:rotate(45deg);transform:rotate(45deg)}
+#sound{width:161px}
+button.gold,#bar button.gold{background:#ffda92;color:#161c27;border-color:#ffda92;font-weight:bold}
+button[aria-pressed=true]{color:#ffda92;border-color:#dbb875;background:#39342d}
+button.icon,#bar button.icon{padding:0;font-size:22px}
+.icon svg{margin:0}
+#keys{border:0;min-height:0}
+.deck{position:absolute;top:0;left:0;width:100%;height:100%;border-top:5px solid #a1444b;overflow:hidden}
+.duo .deck{height:49.5%}
+.duo #bottom{top:50.5%}
+#upper{display:none}
+.duo #upper{display:block}
+#keys .w{border-left-width:1px}
+#keys .b{border-width:0 2px 9px}
+#keys .thin span{font-size:14px}
+#keys .tiny span{font-size:11px}
+#keys .mini span{font-size:10px}
+#keys .target{background:#faca6c;color:#161c27;border-bottom-color:#cc8c2d}
+#keys .target:before{content:'';position:absolute;bottom:27%;left:50%;margin-left:-5px;width:10px;height:10px;background:#88571c;border-radius:50%}
+#keys .b.target:before{bottom:14%}
+#keys .right{background:#70d6b1!important;border-bottom-color:#39947c!important}
+#keys .wrong{background:#ee9085!important;border-bottom-color:#bb5550!important}
+#keys .demo{background:#8bd9ff;border-bottom-color:#5098bb}
+#bar{padding:0 10px 8px;height:112px}
+.study #keys{top:190px}
+.line,.space{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center}
+#bar button{height:42px;min-width:42px;padding:0 12px}
+#bar .frame{height:44px;line-height:42px}
+#bar .frame #part{min-width:76px;font-size:15px}
+#bar .frame button{border:0;background:none;padding:0;color:#ffda92;font-size:24px}
+#bar .line{height:49px}
+#title{font-weight:600;max-width:22%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#feedback{font-size:15px;white-space:nowrap}
+#queue{white-space:nowrap;overflow:hidden;margin:0 12px;-webkit-flex:1;flex:1}
+#queue span{font-size:16px;margin-right:7px;display:inline-block;min-width:49px;line-height:33px;padding:0 8px;text-align:center;border-radius:6px;color:#d7deea;background:#2a3344}
+#queue .now{background:#ffda92;font-weight:600;color:#151b26}
+#rail{height:3px;background:#424a57}
+#done{background:#ffda92;height:100%}
+#count{font-variant-numeric:tabular-nums;color:#e6e8f1;font-size:14px;white-space:nowrap}
+#panel{z-index:10}
+article{margin:4vh auto;width:94%;max-width:486px;padding:18px 21px 23px}
+#close{padding:0;line-height:36px;margin:0;height:40px;min-width:42px}
+h1{font-size:22px;margin-bottom:15px}
+article p{font-size:15px;color:#cdd5e3}
+#list button{display:block;width:100%;height:auto;min-height:64px;text-align:left;padding:10px 15px;margin:9px 0;background:#2a3445}
+#list b{font-size:18px;color:#ffda92}
+small{font-size:14px;color:#d1d8e2;margin-top:3px;display:block}
+#list .mark{float:right;color:#b1e5cc;font-size:14px;line-height:42px}
+.space{margin:12px 0}
+.space select{min-width:123px}
+#settings .frame span{min-width:64px}
+#settings ol{font-size:15px;color:#ced6e3;padding-left:18px}
+#settings h2{font-size:18px;border-top:1px solid #455064;padding-top:16px}
+#settings .frame button{padding:0}
+#msg{z-index:12}
+@media(min-width:1180px){header{-webkit-justify-content:center;justify-content:center}header>*{margin:0 12px}#logo{margin-right:auto}#options{margin-right:0}#library{margin-left:auto}}
+@media(max-width:1010px){header button{padding:0 10px}#logo span{display:none}#logo svg{margin:0}#sound{width:154px}.w span{font-size:17px}}
+@media(max-width:870px){#pedal span,#layers span{display:none}header button svg{margin:0}#library svg{margin-right:6px}#bar button{padding:0 8px}}
+@media(max-width:720px){#logo{display:none}header{height:66px}#keys{top:66px}#library span{display:none}#library svg{margin:0}#bar{height:108px;padding:0 5px}#bar .frame #part{min-width:38px}#bar #title{font-size:14px;max-width:21%}#bar .short{display:none}.study #keys{top:174px}#feedback{font-size:13px}}
+@media(max-width:570px){header{height:112px;display:block;padding:8px}header .select{position:absolute;top:6px;left:2%;width:46%}#sound{width:100%}header .frame{position:absolute;top:6px;right:2%;width:48%;text-align:center}header .frame span{min-width:34%}header .frame button{min-width:30%}header button:not(.step){position:absolute;top:59px;padding:0;width:22%}#layers{left:2%}#pedal{left:26.5%}#library{left:51%}#options{right:2%}#keys{top:112px;left:3px;right:3px;bottom:4px}.study #keys{top:220px}#bar #title{display:none}#bar button{font-size:14px;padding:0 6px;min-width:38px}#bar button.icon{font-size:20px}.w span{font-size:14px}#keys .b{border-width:0 1px 6px}#keys button{border-radius:0 0 4px 4px}#feedback{max-width:49%;white-space:normal}#queue span{min-width:38px;padding:0 3px;font-size:14px}#queue{margin:0 5px}article{margin:10px auto}}
+@media(max-height:520px) and (min-width:571px){header{height:54px}#keys{top:54px;bottom:3px}.study #keys{top:151px}#bar .line{height:46px}.w span{font-size:14px;bottom:7%}#keys .b{border-bottom-width:5px}#keys .w{border-bottom-width:3px}#keys .target:before{display:none}#keys .deck{border-top-width:3px}}
+
+
+#bar .frame .short{display:inline;min-width:0}
+#bar .frame #part{min-width:84px}
+#bar .frame button.gold{background:#ffda92;color:#212936}
+#bar #queue button{height:34px;white-space:nowrap}
+#bar #queue:empty{display:block}
+@media(max-width:720px){#bar .frame .short{display:none}#bar .frame #part{min-width:34px}}
+@media(max-width:385px){#bar button{min-width:33px;padding:0 4px}#bar .frame button{min-width:33px}}
+</style></head>
 <body>
 <header>
 <div id="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 3h6v15h3v11H2zM13 3h6v15h1v11h-8V18h1zM24 3h6v26h-9V18h3z"/></svg><span>Лира</span></div>
-<div id="scale"><button id="less" aria-label="На октаву ниже">−</button><span>Октава <b id="oct">0</b></span><button id="more" aria-label="На октаву выше">+</button></div>
-<div id="tools"><button id="pedal" aria-label="Педаль" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 17h18v3H3zM4 17v-4l13-8c3-2 5 2 2 4L7 17M16 12v5"/></svg><span>Педаль</span></button></div>
+<div class="select"><select id="sound" aria-label="Инструмент"><option value="piano">Пианино</option><option value="synth">Синтезатор</option></select></div>
+<div class="frame"><button class="step" id="minus" aria-label="Меньше клавиш">−</button><span id="size">25 клавиш</span><button class="step" id="plus" aria-label="Больше клавиш">+</button></div>
+<button id="layers" aria-pressed="false" aria-label="Два ряда"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="1"/><rect x="2" y="14" width="20" height="7" rx="1"/><path d="M8 3v3m8-3v3M8 14v3m8-3v3"/></svg><span>2 ряда</span></button>
+<button id="pedal" aria-pressed="false" aria-label="Педаль"><svg viewBox="0 0 24 24"><path d="M3 17h18v3H3zM4 17v-4l13-8c3-2 5 2 2 4L7 17M16 12v5"/></svg><span>Педаль</span></button>
+<button id="library" class="gold" aria-label="Уроки"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>Уроки</span></button>
+<button id="options" class="icon" aria-label="Настройки"><svg viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></button>
 </header>
-<div id="keys" role="group" aria-label="Пианино">
+<section id="bar" hidden>
+<div class="line"><strong id="title"></strong><div class="frame"><button id="back" aria-label="Предыдущая фраза">‹</button><span id="part"></span><button id="next" aria-label="Следующая фраза">›</button></div><button id="play">Пример</button><button id="tempo" aria-label="Скорость примера">0,75×</button><button id="again" class="icon" aria-label="Сначала">↻</button><button id="leave" class="icon" aria-label="Закрыть урок">×</button></div>
+<div class="line"><div id="feedback" role="status"></div><div id="queue"></div><span id="count"></span></div><div id="rail"><div id="done"></div></div>
+</section>
+<div id="keys"><div id="upper" class="deck" role="group" aria-label="Верхний ряд"></div><div id="bottom" class="deck" role="group" aria-label="Основной ряд">
 <button type="button" class="w" style="left:0.00000%;width:6.66667%" aria-label="До 3"><span>До<sub>3</sub></span></button>
 <button type="button" class="b" style="left:4.23333%;width:3.93333%" aria-label="До диез 3"></button>
 <button type="button" class="w" style="left:6.66667%;width:6.66667%" aria-label="Ре 3"><span>Ре</span></button>
@@ -87,20 +158,34 @@ a{display:block;color:#161c27;background:#ffdb97;padding:12px;border-radius:8px;
 <button type="button" class="b" style="left:85.23333%;width:3.93333%" aria-label="Ля диез 4"></button>
 <button type="button" class="w" style="left:86.66667%;width:6.66667%" aria-label="Си 4"><span>Си</span></button>
 <button type="button" class="w" style="left:93.33333%;width:6.66667%" aria-label="До 5"><span>До<sub>5</sub></span></button>
-</div>
+</div></div>
+<div id="panel" hidden><article role="dialog" aria-modal="true" aria-labelledby="heading"><button id="close" aria-label="Закрыть окно">×</button><h1 id="heading">Уроки</h1>
+<div id="lessons"><p>Короткие фрагменты для правой руки. Послушайте пример, затем нажимайте золотые клавиши в своём темпе.</p><div id="list"></div></div>
+<div id="settings" hidden>
+<div class="space"><label for="labels">Подписи клавиш</label><div class="select"><select id="labels"><option value="ru">До Ре Ми</option><option value="en">C D E</option><option value="off">Скрыть</option></select></div></div>
+<div class="space" id="range0"><span id="row0">Октава</span><div class="frame"><button id="dec0" aria-label="Ниже">−</button><span id="value0"></span><button id="inc0" aria-label="Выше">+</button></div></div>
+<div class="space" id="range1"><span>Верхний ряд</span><div class="frame"><button id="dec1" aria-label="Верхний ряд ниже">−</button><span id="value1"></span><button id="inc1" aria-label="Верхний ряд выше">+</button></div></div>
+<small id="tip">Настройте начало диапазона каждого ряда.</small>
+<p id="state">В этой копии звуки и уроки уже сохранены.</p>
+</div></article></div>
 <div id="msg" role="alert">Для игры откройте страницу в Safari с включённым JavaScript.</div>
-
 <script>
-document.getElementById('msg').textContent='Не удалось запустить клавиши. Откройте страницу в Safari и обновите её.';
-</script>
-<script>
-/* FluidSynth piano render, TimGM6mb (Tim Brechbill, David Bolton). */
+/* Piano samples rendered with FluidSynth / TimGM6mb (Tim Brechbill, David Bolton).
+   Short single-line studies, simplified from the scores credited in the lesson list. */
 (function(){
-
 function by(id){return document.getElementById(id);}
-function listen(el,event,fn){el.addEventListener(event,fn,false);}
-var root=by('keys'),keys=[],fingers={},counts=[],notes=[],voices=[],oct=0,mouse=false,muted=false,pedal=false,lastTouch=0,box,ctx,master,ready=false;
-var names=['До','До диез','Ре','Ре диез','Ми','Фа','Фа диез','Соль','Соль диез','Ля','Ля диез','Си'];
+function listen(e,t,f){e.addEventListener(t,f,false);}
+function attr(e,p,v){e.setAttribute(p,String(v));}
+function show(e,on){e.hidden=!on;}
+function put(k,v){by(k).textContent=v;}
+function read(k,other){try{return JSON.parse(localStorage.getItem('lira4.'+k))||other;}catch(ignore){return other;}}
+function save(k,v){try{localStorage.setItem('lira4.'+k,JSON.stringify(v));}catch(ignore){}}
+var root=by('keys'),boards=[by('bottom'),by('upper')],keys=[],rects=[],whites=[],blacks=[],fingers={},counts={},active={},voices=[],mouse=false,lastTouch=0,ctx,master,ready=false,pedal=false,modal=false;
+var opts=read('settings',{}),steps=opts.steps||2,dual=!!opts.dual,start=opts.start||[3,5],sounds=opts.sound==='synth'?'synth':'piano',labels=opts.labels||'ru';
+var whiteNames=['До','До♯','Ре','Ре♯','Ми','Фа','Фа♯','Соль','Соль♯','Ля','Ля♯','Си'],letters=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+var trans=[0,-.07,0,.07,0,0,-.08,0,0,0,.08,0],sharp={1:1,3:1,6:1,8:1,10:1};
+var song=-1,part=0,at=0,seq=[],target=-1,demo=-1,playing=false,timer=0,offTimer=0,exampleVoice,tempo=1,rates=[.5,.75,1],previous,passed=read('passed',{}),abc,limit;
+function remember(){save('settings',{steps:song<0?steps:previous.steps,dual:dual,start:song<0?start:previous.start,sound:sounds,labels:labels});}
 var freq=[65.3,110,184.7,261.4,369.9,623.2,1048.6],base=[36,45,54,60,66,75,84],bank=[],pcm=[],tuning=[],choice=[];
 var AC=window.AudioContext||window.webkitAudioContext;
 function prepare(samples){
@@ -111,7 +196,7 @@ function prepare(samples){
   for(j=0;j<a.length;j++)b[j]=lut[a.charCodeAt(j)];
   pcm[i]=b;
  }
- for(i=36;i<=84;i++){
+ for(i=24;i<=108;i++){
   j=0;while(j<base.length-1 && base[j]+base[j+1]<2*i)j++;
   choice[i]=j;tuning[i]=440*Math.pow(2,(i-69)/12)/freq[j];
  }
@@ -142,119 +227,159 @@ function resume(){
   var s=ctx.createBufferSource();s.buffer=ctx.createBuffer(1,8,ctx.sampleRate);s.connect(master);begin(s);ready=true;return true;
  }catch(e){warn();return false;}
 }
+
 function fade(v,d){
  if(!v||v.done||v.off)return;
- var t=ctx.currentTime,g=v.g.gain;
- v.off=true;
- if(v.osc){g.cancelScheduledValues(t);g.setValueAtTime(.42*Math.pow(.001/.42,(t-v.start)/1.6),t);}else g.setValueAtTime(1,t);g.exponentialRampToValueAtTime(.001,t+d);
+ var t=ctx.currentTime,p=v.g.gain;v.off=true;
+ if(v.osc){
+  var a=Math.min(1,Math.max(0,(t-v.born)/.009));
+  if(t-v.born>.009)a=1-.42*Math.min(1,(t-v.born-.009)/.2);
+  p.cancelScheduledValues(t);p.setValueAtTime(Math.max(.001,.44*a),t);
+ }else p.setValueAtTime(1,t);
+ p.exponentialRampToValueAtTime(.001,t+d);
  try{if(v.s.stop)v.s.stop(t+d);else v.s.noteOff(t+d);}catch(ignore){}
 }
 function remove(v){if(v.done)return;v.done=true;try{v.s.disconnect();v.g.disconnect();}catch(ignore){}}
-function strike(k){
+function sound(n){
  if(!resume())return;
- var now=ctx.currentTime,j,v,n=k+48+12*oct;
- for(j=voices.length-1;j>=0;j--){
-  v=voices[j];if(v.done||v.until<=now){remove(v);voices.splice(j,1);}
- }
+ var t=ctx.currentTime,i,v,osc=sounds==='synth'||!bank[choice[n]],s,g;
+ for(i=voices.length-1;i>=0;i--){v=voices[i];if(v.done||v.until<=t){remove(v);voices.splice(i,1);}}
  if(voices.length>=6){
-  var idx=0;
-  for(j=0;j<voices.length;j++)if(voices[j].released){idx=j;break;}
-  v=voices.splice(idx,1)[0];fade(v,.012);
+  var victim=0;for(i=0;i<voices.length;i++)if(voices[i].released){victim=i;break;}
+  fade(voices.splice(victim,1)[0],.012);
  }
- var g=ctx.createGain?ctx.createGain():ctx.createGainNode(), s;
- if(!bank[choice[n]]){
-  s=ctx.createOscillator();s.frequency.value=440*Math.pow(2,(n-69)/12);
-  g.gain.value=.42;g.gain.setValueAtTime(.42,now);
-  g.gain.exponentialRampToValueAtTime(.001,now+1.6);
-  s.connect(g);g.connect(master);
-  var simple={s:s,g:g,until:now+1.61,osc:true,start:now};
-  s.onended=function(){remove(simple);};
-  begin(s);s.stop(now+1.61);notes[k]=simple;voices.push(simple);return;
+ g=ctx.createGain?ctx.createGain():ctx.createGainNode();
+ if(osc){
+  s=ctx.createOscillator();s.type=sounds==='synth'?'triangle':'sine';s.frequency.value=440*Math.pow(2,(n-69)/12);
+  g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.44,t+.009);g.gain.linearRampToValueAtTime(.255,t+.209);
+ }else{
+  s=ctx.createBufferSource();s.buffer=bank[choice[n]];s.playbackRate.value=tuning[n];
  }
- s=ctx.createBufferSource();s.buffer=bank[choice[n]];s.playbackRate.value=tuning[n];
  s.connect(g);g.connect(master);
- var current={s:s,g:g,until:now+s.buffer.duration/tuning[n]};
- s.onended=function(){remove(current);};
- begin(s);notes[k]=current;voices.push(current);
+ var voice={s:s,g:g,born:t,osc:osc,until:t+(osc?24:s.buffer.duration/tuning[n])};
+ s.onended=function(){remove(voice);};begin(s);if(osc)s.stop(t+24);voices.push(voice);return voice;
+}
+function play(n){try{return sound(n);}catch(e){warn();}}
+function noteName(n){return (labels==='en'?letters:whiteNames)[n%12]+(Math.floor(n/12)-1);}
+function paint(k){
+ var b=keys[k];if(!b)return;
+ b.className=b.tone+(counts[k]?(b.result||' on'):demo===k?' demo':target===k?' target':'');
 }
 function lift(id){
  var k=fingers[id];if(k===undefined)return;
  delete fingers[id];if(--counts[k]>0)return;
- var v=notes[k];notes[k]=null;
- if(v){v.released=true;if(!pedal)fade(v,.105);}
- keys[k].className=keys[k].tone;
+ var v=active[k];active[k]=null;
+ if(v){v.released=true;if(!pedal)fade(v,v.osc ? 0.075:.105);}
+ keys[k].result='';paint(k);
 }
 function press(id,k){
- if(k===fingers[id])return;
- lift(id);if(k===undefined)return;
- fingers[id]=k;if(counts[k]++>0)return;
- try{strike(k);}catch(e){warn();}
- keys[k].className=keys[k].tone+' on';
-}
-function reset(){
- var id,i;
- for(id in fingers)lift(id);
- for(i=0;i<voices.length;i++)fade(voices[i],.02);
- voices=[];mouse=false;
-}
-function suspend(){reset();ready=false;}
-function position(){var r=root.getBoundingClientRect();box={left:r.left,top:r.top,width:r.right-r.left,height:r.bottom-r.top,bottom:r.bottom};}
-var whites=[0,2,4,5,7,9,11,12,14,16,17,19,21,23,24],blacks=[],offset=[0,-.07,0,.07,0,0,-.08,0,0,0,.08,0];
-function hit(p){
- var x=(p.clientX-box.left)*15/box.width,y=p.clientY-box.top-5;
- if(x<0||x>=15||y<0||p.clientY>=box.bottom)return;
- if(y<(box.height-5)*.60){
-  var sharp=blacks[Math.round(x)];
-  if(sharp&&Math.abs(x-sharp.x)<.295)return sharp.k;
+ if(k===fingers[id]||modal)return;
+ lift(id);if(k===undefined||!keys[k])return;
+ if(playing)stopExample();
+ fingers[id]=k;counts[k]=(counts[k]||0)+1;if(counts[k]>1)return;
+ var b=keys[k];active[k]=play(b.n);
+ if(song>=0&&at<seq.length){
+  if(b.n===seq[at][0]){b.result=' right';at++;if(at===seq.length){passed[song+'.'+part]=1;save('passed',passed);}guide();}
+  else{b.result=' wrong';put('feedback','Нужна '+noteName(seq[at][0]));}
  }
- return whites[Math.floor(x)];
+ paint(k);
 }
-function fingersChanged(e){
+function hush(){
+ for(var id in fingers)lift(id);
+ for(var i=0;i<voices.length;i++)fade(voices[i],.025);
+ voices=[];mouse=false;active={};counts={};fingers={};
+}
+function reset(){stopExample();hush();}
+function suspend(){reset();ready=false;}
+function position(){
+ var i,r;
+ for(i=0;i<(dual?2:1);i++){
+  r=boards[i].getBoundingClientRect();
+  var per=(r.right-r.left)/(steps*7+1);
+  boards[i].className='deck'+(per<25?' mini':per<33?' tiny':per<46?' thin':'');
+  rects[i]={left:r.left,width:r.right-r.left,top:r.top+boards[i].clientTop,bottom:r.bottom};
+ }
+}
+function hit(p){
+ var r=dual&&p.clientY<rects[0].top?1:0,b=rects[r];
+ var x=(p.clientX-b.left)*(steps*7+1)/b.width,y=p.clientY-b.top;
+ if(x<0||x>=steps*7+1||y<0||p.clientY>=b.bottom)return;
+ var a=blacks[Math.round(x)],n=(y<(b.bottom-b.top)*.6&&a&&Math.abs(x-a.x)<.295)?a.i:whites[Math.floor(x)];
+ if(n!==undefined)return n+r*50;
+}
+function touches(e){
  e.preventDefault();lastTouch=Date.now();
  var end=e.type==='touchend',cancel=e.type==='touchcancel',a=e.changedTouches,i,t,id;
- if(end && (!ready||!ctx||(ctx.state&&ctx.state!=='running')))resume();
- for(i=0;i<a.length;i++){
-  t=a[i];id='t'+t.identifier;
-  if(end||cancel)lift(id);else press(id,hit(t));
+ if(end&&(!ready||!ctx||(ctx.state&&ctx.state!=='running')))resume();
+ for(i=0;i<a.length;i++){t=a[i];id='t'+t.identifier;if(end||cancel)lift(id);else press(id,hit(t));}
+}
+function keyClick(e){
+ if(e.detail===0&&Date.now()-lastTouch>600){
+  var id='click'+this.index;press(id,this.index);setTimeout(function(){lift(id);},270);
  }
 }
 function make(){
- var w=0,i,b,x,black,width;
- for(i=0;i<=24;i++){
-  b=root.getElementsByTagName('button')[i];black=whites[w]!==i;
-  width=black ? .59 : 1;x=black?w+offset[i%12]:w+.5;
-  if(black)blacks[w]={x:x,k:i};else w++;
-  b.style.left=(x-width/2)*100/15+'%';b.style.width=width*100/15+'%';
-  b.tone=b.className=black?'b':'w';b.index=i;
-  b.onclick=function(e){if(e.detail===0&&Date.now()-lastTouch>600){var id='c'+this.index;press(id,this.index);setTimeout(function(){lift(id);},280);}};
-  keys.push(b);counts[i]=0;
+ reset();keys=[];target=-1;whites=[];blacks=[];
+ var i,r,k,b,width,black,x,w,total=steps*7+1,sz=steps*12+1;
+ root.className=dual?'duo':'';document.body.className=song>=0?'study':'';
+ for(r=0;r<2;r++){
+  start[r]=Math.max(1,Math.min(8-steps,start[r]));
+  var deck=boards[r],buttons=deck.getElementsByTagName('button');
+  if(!dual&&r===1){deck.innerHTML='';continue;}
+  while(buttons.length>sz)deck.removeChild(buttons[buttons.length-1]);
+  w=0;
+  for(i=0;i<sz;i++){
+   b=buttons[i];if(!b){b=document.createElement('button');deck.appendChild(b);}
+   k=r*50+i;black=sharp[i%12];width=black ? 0.59:1;x=black?w+trans[i%12]:w+.5;
+   if(black)blacks[w]={x:x,i:i};else whites[w++]=i;
+   b.n=(start[r]+1)*12+i;b.tone=b.className=black?'b':'w';b.result='';b.index=k;
+   b.style.left=(x-width/2)*100/total+'%';b.style.width=width*100/total+'%';
+   attr(b,'aria-label',noteName(b.n));b.onclick=keyClick;
+   b.innerHTML=black||labels==='off'?'':'<span>'+(labels==='en'?letters:whiteNames)[i%12]+(i%12?'':'<sub>'+(start[r]+i/12)+'</sub>')+'</span>';keys[k]=b;
+  }
  }
- position();
+ by('minus').disabled=steps<=(song<0?1:limit);by('plus').disabled=steps===4;
+ put('size',sz+' клавиш');attr(by('layers'),'aria-pressed',dual);
+ by('sound').value=sounds;by('labels').value=labels;
+ position();if(song>=0)guide();
 }
-function adjust(o){
- reset();oct=o;
- for(var k=0;k<keys.length;k++){
-  var no=Math.floor(k/12)+3+oct,n=names[k%12];
-  keys[k].setAttribute('aria-label',n+' '+no);
-  if(keys[k].tone==='w')keys[k].innerHTML='<span>'+n+(k%12?'':'<sub>'+no+'</sub>')+'</span>';
+function settings(){
+ show(by('range1'),dual);put('row0',dual?'Нижний ряд':'Начало ряда');
+ for(var r=0;r<2;r++){
+  put('value'+r,'C'+start[r]+'–C'+(start[r]+steps));
+  by('dec'+r).disabled=start[r]<=1||song>=0;
+  by('inc'+r).disabled=start[r]>=8-steps||song>=0;
  }
- by('oct').textContent=oct===0?'0':oct<0?'−1':'+1';
- by('less').disabled=oct===-1;by('more').disabled=oct===1;
+ put('tip',song<0?'Каждый ряд можно сдвинуть на октаву.':'Во время урока диапазон подбирается автоматически.');
 }
-by('less').onclick=function(){if(oct>-1)adjust(oct-1);};
-by('more').onclick=function(){if(oct<1)adjust(oct+1);};
-by('pedal').onclick=function(){pedal=!pedal;this.setAttribute('aria-pressed',String(pedal));
- if(!pedal)for(var i=0;i<voices.length;i++)if(voices[i].released)fade(voices[i],.12);
+function shift(r,d){if(song>=0)return;start[r]+=d;make();settings();remember();}
+function resize(d){
+ steps=Math.min(4,Math.max(song<0?1:limit,steps+d));
+ if(song>=0)fit();else if(dual)start[1]=Math.min(8-steps,start[0]+steps);
+ make();remember();
+}
+by('minus').onclick=function(){resize(-1);};by('plus').onclick=function(){resize(1);};
+by('layers').onclick=function(){
+ dual=!dual;if(song>=0)fit();else if(dual&&start[1]===start[0])start[1]=start[0]+steps<=8-steps?start[0]+steps:Math.max(1,start[0]-steps);
+ make();remember();
+};
+by('sound').onchange=function(){reset();sounds=this.value;remember();};
+by('labels').onchange=function(){labels=this.value;make();remember();};
+by('dec0').onclick=function(){shift(0,-1);};by('inc0').onclick=function(){shift(0,1);};
+by('dec1').onclick=function(){shift(1,-1);};by('inc1').onclick=function(){shift(1,1);};
+by('pedal').onclick=function(){
+ pedal=!pedal;attr(this,'aria-pressed',pedal);
+ if(!pedal)for(var i=0;i<voices.length;i++)if(voices[i].released)fade(voices[i],.115);
 };
 var codes=[90,83,88,68,67,86,71,66,72,78,74,77,81,50,87,51,69,82,53,84,54,89,55,85,73];
 listen(window,'keydown',function(e){
  if(e.ctrlKey||e.metaKey||e.altKey)return;
- if(muted){if(e.keyCode===27)by('close').click();return;}
+ if(modal){if(e.keyCode===27)closePanel();return;}
+ if(e.target.tagName==='SELECT')return;
  var i=codes.indexOf(e.keyCode);if(i>=0){e.preventDefault();press('k'+i,i);}
 });
 listen(window,'keyup',function(e){lift('k'+codes.indexOf(e.keyCode));});
-listen(root,'touchstart',fingersChanged);listen(root,'touchmove',fingersChanged);
-listen(root,'touchend',fingersChanged);listen(root,'touchcancel',fingersChanged);
+listen(root,'touchstart',touches);listen(root,'touchmove',touches);listen(root,'touchend',touches);listen(root,'touchcancel',touches);
 listen(root,'mousedown',function(e){if(e.button!==0||Date.now()-lastTouch<600)return;e.preventDefault();mouse=true;press('m',hit(e));});
 listen(window,'mousemove',function(e){if(mouse)press('m',hit(e));});
 listen(window,'mouseup',function(){lift('m');mouse=false;});
@@ -262,6 +387,116 @@ listen(window,'blur',suspend);listen(window,'pagehide',suspend);
 listen(document,'visibilitychange',function(){if(document.hidden)suspend();});
 listen(window,'resize',function(){reset();position();});listen(window,'pageshow',position);
 listen(window,'orientationchange',function(){reset();setTimeout(position,180);});
+// A pair gives the pitch and number of small rhythmic units to the next attack.
+var songs=[
+ {name:'Sparkle',film:'Your Name',credit:'RADWIMPS · Animenz',parts:[
+ [159,'71 73 78 71 73 78 71 73 78 71 73 78'],
+ [159,'75 75 75 75:3 76 75:2 73 71:6'],
+ [159,'75 75 75 75:2 73 73:3 71:2 75:3 76 73:2 71:6'],
+ [159,'73 73 73 73:3 75 73:2 71 71:6']]},
+ {name:'In the Pool',film:'Chainsaw Man · Reze Arc',credit:'Kensuke Ushio · Pianobin',parts:[
+ [294,'68 71 69 78:2 81 80:2 81 80:2 81 80:3'],
+ [294,'80:2 81 80:2 81 80:2 81 80:3'],
+ [294,'80:2 81 80:2 81 80:2 81 80:3 80:2 81 80:2 81 83:6'],
+ [294,'80:2 81 80:2 81 80:2 81 80 78 76:3']]},
+ {name:'In the Sea',film:'Chainsaw Man · Reze Arc',credit:'Kensuke Ushio · Pianobin',parts:[
+ [294,'73:2 75 73:2 75 73:2 72 70 72 67 73:6'],
+ [294,'73:2 75 73:2 75 73:2 72 70 72 77:7'],
+ [308,'73:2 75 73:2 75 73:2 72 70 72 67 73:2 75 73:2 75'],
+ [308,'72 73 75 73 75:2 73 72:2 70 68 70 72:5 73:4 75:2']]},
+ {name:'Literature',film:'Wandering Witch · Элейна',credit:'Reina Ueda · Adrian Atmando',parts:[
+ [128,'71:3 64:3 71:2 66:3 73:3 75:2 76:3 75:3 71:2 66:2 64:2 64:2 59:2'],
+ [128,'61:3 64:3 66:2 71:3 78:3 83:2 83:8'],
+ [128,'59:2 64:2 63 64:2 63 64:4 63:2 64:2 63:2 64:2 66:3 66:8 59:2'],
+ [128,'68:2 64 68:2 64 68:4 64:2 68:2 68:2 73:3 71:3 71:6 68:2 71:2']]}
+];
+function fit(){
+ var lo=108,hi=0;
+ for(var i=0;i<seq.length;i++){lo=Math.min(lo,seq[i][0]);hi=Math.max(hi,seq[i][0]);}
+ var first=Math.floor(lo/12)-1;
+ limit=Math.max(1,Math.ceil(hi/12)-1-first);
+ steps=Math.max(steps,limit);
+ if(dual){start[1]=Math.min(first,8-steps);start[0]=Math.max(1,start[1]-steps);}
+ else start[0]=Math.min(first,8-steps);
+}
+function find(n){
+ var r=dual?1:0;return r*50+n-(start[r]+1)*12;
+}
+function focusKey(k){var old=target;target=k;paint(old);paint(k);}
+function queue(i){
+ var buf='';
+ for(var j=i;j<Math.min(i+10,seq.length);j++)buf+='<span'+(j===i?' class="now"':'')+'>'+noteName(seq[j][0])+'</span>';
+ by('queue').innerHTML=buf;put('count',i+' / '+seq.length);
+ by('done').style.width=i/seq.length*100+'%';
+}
+function guide(){
+ if(song<0||playing)return;
+ var end=at>=seq.length,last=part===songs[song].parts.length-1;
+ focusKey(end?-1:find(seq[at][0]));
+ put('feedback',end?(last?'Разбор завершён!':'Фраза сыграна!'):'Нажми '+noteName(seq[at][0]));
+ queue(at);
+ by('next').disabled=last;by('back').disabled=part===0;
+ by('next').className=end&&!last?'gold':'';
+ if(end){by('queue').innerHTML='<button id="advance" class="gold">'+(last?'К урокам':'Дальше')+'</button>';by('advance').onclick=function(){if(last)openPanel(true);else lesson(song,part+1);};}
+}
+function lesson(index,p){
+ if(song<0)previous={steps:steps,start:start.slice()};
+ reset();closePanel();song=index;part=p;at=0;
+ var s=songs[song],data=s.parts[p][1].split(' ');seq=[];
+ for(var i=0;i<data.length;i++){var a=data[i].split(':');seq.push([+a[0],+(a[1]||1)]);}
+ fit();put('title',s.name);
+ by('part').innerHTML='<span class="short">Фраза </span>'+(p+1)+'/'+s.parts.length;
+ show(by('bar'),true);make();
+}
+function demoOff(){
+ if(exampleVoice){fade(exampleVoice,.055);exampleVoice=null;}
+ var k=demo;demo=-1;paint(k);
+}
+function stopExample(){
+ clearTimeout(timer);clearTimeout(offTimer);demoOff();
+ if(!playing)return;
+ playing=false;put('play','Пример');guide();
+}
+function listenPart(){
+ if(playing){stopExample();return;}
+ reset();if(!resume())return;
+ playing=true;focusKey(-1);put('play','Стоп');put('feedback','Слушай');
+ var n=0;
+ function tick(){
+  if(!playing)return;
+  if(n===seq.length){stopExample();return;}
+  var pair=seq[n],dur=songs[song].parts[part][0]*pair[1]/rates[tempo];
+  demo=find(pair[0]);paint(demo);exampleVoice=play(pair[0]);queue(n);
+  n++;offTimer=setTimeout(demoOff,Math.min(dur*.84,1580));timer=setTimeout(tick,dur);
+ }
+ tick();
+}
+function openPanel(isList){
+ reset();modal=true;show(by('lessons'),isList);show(by('settings'),!isList);put('heading',isList?'Уроки':'Настройки');
+ if(isList){
+  by('list').innerHTML='';
+  for(var i=0;i<songs.length;i++){
+   var s=songs[i],next=0,b=document.createElement('button'),c=0;
+   for(var j=0;j<s.parts.length;j++)if(passed[i+'.'+j])c++;
+   while(next<s.parts.length&&passed[i+'.'+next])next++;
+   b.track=i;b.entry=next===s.parts.length?0:next;
+   b.innerHTML='<span class="mark">'+c+' / '+s.parts.length+'</span><b>'+s.name+'</b><small>'+s.film+'</small>';
+   b.onclick=function(){lesson(this.track,this.entry);};by('list').appendChild(b);
+  }
+ }else settings();
+ show(by('panel'),true);by('panel').scrollTop=0;by('close').focus();
+}
+function closePanel(){modal=false;show(by('panel'),false);}
+by('close').onclick=closePanel;
+by('panel').onclick=function(e){if(e.target===this)closePanel();};
+by('options').onclick=function(){openPanel(false);};
+by('library').onclick=function(){openPanel(true);};
+by('play').onclick=listenPart;
+by('tempo').onclick=function(){tempo=(tempo+1)%3;put('tempo',String(rates[tempo]).replace('.',',')+'×');if(playing){stopExample();listenPart();}};
+by('again').onclick=function(){reset();at=0;guide();};
+by('back').onclick=function(){if(part>0)lesson(song,part-1);};
+by('next').onclick=function(){if(part+1<songs[song].parts.length)lesson(song,part+1);};
+by('leave').onclick=function(){reset();song=-1;steps=previous.steps;start=previous.start;show(by('bar'),false);make();remember();};
 make();by('msg').hidden=true;
 var prepared=false;
 function init(){
@@ -269,11 +504,8 @@ function init(){
  if(prepared){try{load();}catch(e){ctx=null;bank=[];}}
 }
 init();
-if(by('install')){
- var panel=by('panel'),status=by('state'),cache;
- by('install').onclick=function(){reset();muted=true;panel.hidden=false;by('close').focus();};
- by('close').onclick=function(){muted=false;panel.hidden=true;by('install').focus();};
- panel.onclick=function(e){if(e.target===panel)by('close').click();};
+
+var status=by('state'),cache;
  var showCache=function(){
   if(cache.status===1||cache.status===4)status.textContent='Safari сохранил пианино для игры без интернета.';
   else if(cache.status===2||cache.status===3)status.textContent='Safari проверяет сохранение. Оставьте страницу открытой.';
@@ -287,10 +519,6 @@ if(by('install')){
    showCache();
   }
  }catch(ignore){}
- if(by('download')&&/iP(ad|hone|od)/.test(navigator.userAgent)&&!('download' in by('download')))by('download').textContent='Открыть автономную версию';
-}
-
+ 
 }());
-
-</script>
-</body></html>
+</script></body></html>
